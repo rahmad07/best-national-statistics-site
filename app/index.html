@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistik Indonesia — Indonesia dalam Angka</title>
+<style>
+  :root{
+    --navy:#0f2a5c; --navy2:#163a7d; --red:#c8102e; --red-d:#a30d26;
+    --ink:#17233b; --mut:#5b6b84; --line:#dbe2ec; --bg:#eef1f6; --card:#ffffff;
+    --green:#0e7a4d; --amber:#b26a00; --teal:#0b6e6e; --violet:#5b4bc4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:var(--navy2)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  /* ---------- header ---------- */
+  header.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(10,25,60,.35)}
+  .top .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px;font-size:18px;color:#fff;text-decoration:none;padding:10px 0}
+  .brand .dot{width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#e11d2e 0 50%,#fff 50% 100%);border:2px solid #fff;flex:none}
+  nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+  nav.main a{color:#dbe4f3;text-decoration:none;font-size:14px;font-weight:600;padding:8px 11px;border-radius:8px}
+  nav.main a:hover{background:rgba(255,255,255,.14);color:#fff}
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,#1d4e9e 58%,#2a6bc4 100%);color:#fff;padding:44px 0 34px}
+  .hero h1{margin:0 0 10px;font-size:44px;line-height:1.08;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:#ffd34d}
+  .hero p.lede{margin:0 0 18px;max-width:760px;font-size:17px;color:#dbe6f8}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+  .chip b{color:#ffd34d}
+  .meta{margin-top:16px;font-size:13px;color:#bcd0ef}
+  /* ---------- sections ---------- */
+  section.block{padding:34px 0 8px}
+  h2{margin:0 0 4px;font-size:26px;letter-spacing:-.3px}
+  .sub{margin:0 0 18px;color:var(--mut);font-size:15px;max-width:820px}
+  .sub b{color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(15,42,92,.07)}
+  /* ---------- KPI grid ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{border-top:4px solid var(--navy2)}
+  .kpi.c-red{border-top-color:var(--red)}
+  .kpi.c-green{border-top-color:var(--green)}
+  .kpi.c-teal{border-top-color:var(--teal)}
+  .kpi.c-amber{border-top-color:var(--amber)}
+  .kpi .lbl{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+  .kpi .val{font-size:32px;font-weight:800;letter-spacing:-.5px;margin:4px 0 2px;line-height:1.1}
+  .kpi .val small{font-size:16px;font-weight:700;color:var(--mut)}
+  .kpi .note{font-size:13px;color:var(--mut)}
+  .kpi .note b{color:var(--green)}
+  .kpi .note b.down{color:var(--red)}
+  .kpi .src{font-size:12px;color:#8a97ab;margin-top:8px}
+  /* ---------- two-col ---------- */
+  .cols{display:grid;grid-template-columns:1.9fr 1fr;gap:16px;align-items:start}
+  .panel h3{margin:0 0 10px;font-size:18px}
+  .fact{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+  .fact:first-of-type{border-top:0}
+  .fact .k{color:var(--mut)}
+  .fact .v{font-weight:800;text-align:right;white-space:nowrap}
+  .fact .v small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  button.btn{appearance:none;border:1px solid var(--navy2);background:#fff;color:var(--navy2);font:600 13px/1 inherit;font-family:inherit;padding:8px 13px;border-radius:999px;cursor:pointer}
+  button.btn.on{background:var(--navy2);color:#fff}
+  button.btn:hover{background:#e8eefb}
+  button.btn.on:hover{background:var(--navy)}
+  .chartnote{font-size:13px;color:var(--mut);margin:10px 0 0}
+  svg.chart{width:100%;height:auto;display:block}
+  .ax{font-size:12px;fill:#7c8aa3}
+  .vlab{font-size:13px;font-weight:800;fill:#17233b}
+  .ylab{font-size:13px;font-weight:700;fill:#17233b}
+  /* ---------- island cards ---------- */
+  .islands{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .isl{border-left:5px solid var(--navy2)}
+  .isl h3{margin:0 0 2px;font-size:19px}
+  .isl .big{font-size:27px;font-weight:800}
+  .isl .big small{font-size:14px;color:var(--mut);font-weight:700}
+  .isl p{margin:6px 0 0;font-size:13.5px;color:var(--mut)}
+  .isl p b{color:var(--ink)}
+  .bar{height:8px;background:#e3e8f0;border-radius:99px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--navy2);border-radius:99px}
+  .isl:first-child .bar i{background:var(--red)}
+  /* ---------- stat chips row ---------- */
+  .minis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+  .mini{text-align:left}
+  .mini .v{font-size:24px;font-weight:800}
+  .mini .l{font-size:13px;color:var(--mut);font-weight:600}
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:#f3f6fb;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr:hover td{background:#f8fafd}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .tools input[type=search]{flex:1;min-width:200px;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .tools input[type=search]:focus{outline:2px solid var(--navy2);outline-offset:1px}
+  .pill{display:inline-block;background:#e8eefb;color:var(--navy2);border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:700}
+  /* ---------- footer ---------- */
+  footer{margin-top:40px;background:var(--navy);color:#cdd9ee;padding:30px 0 36px;font-size:14px}
+  footer h2{color:#fff;font-size:20px}
+  footer a{color:#ffd34d}
+  footer .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  footer ul{margin:8px 0 0;padding-left:18px}
+  footer li{margin-bottom:5px}
+  .fine{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:12.5px;color:#9db1d4}
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .cols{grid-template-columns:1fr}
+    .islands{grid-template-columns:repeat(2,1fr)}
+    .minis{grid-template-columns:repeat(2,1fr)}
+    footer .grid{grid-template-columns:1fr}
+    .hero h1{font-size:34px}
+  }
+  @media (max-width:560px){
+    .kpis{grid-template-columns:1fr 1fr}
+    .kpi .val{font-size:23px}
+    .kpi .val small{font-size:13px}
+    .islands{grid-template-columns:1fr}
+    .hero h1{font-size:28px}
+    nav.main a{padding:7px 8px;font-size:13px}
+    th,td{padding:8px 6px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#ringkasan"><span class="dot" aria-hidden="true"></span>STATISTIK INDONESIA</a>
+    <nav class="main" aria-label="Navigasi utama">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#ekonomi">Ekonomi</a>
+      <a href="#penduduk">Penduduk</a>
+      <a href="#wilayah">Wilayah</a>
+      <a href="#sosial">Sosial</a>
+      <a href="#tabel">Tabel Data</a>
+      <a href="#metodologi">Metodologi</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <div class="hero" id="ringkasan">
+    <div class="wrap">
+      <h1>Indonesia dalam <em>Angka</em></h1>
+      <p class="lede">Dasbor statistik nasional: penduduk, ekonomi, harga, pekerjaan, dan kemiskinan — dirangkum dari publikasi resmi Badan Pusat Statistik (BPS) dan Bank Dunia, dalam satu halaman yang bisa dibaca cepat.</p>
+      <div class="chips">
+        <span class="chip">Negara ke-4 <b>terpadat di dunia</b></span>
+        <span class="chip">Ekonomi <b>terbesar di Asia Tenggara</b></span>
+        <span class="chip">38 <b>provinsi</b></span>
+        <span class="chip">17.000+ <b>pulau</b></span>
+      </div>
+      <p class="meta">Terakhir diperbarui: 26 November 2026 &nbsp;·&nbsp; Data 2020–2025 &nbsp;·&nbsp; Semua angka dibulatkan dan diberi sumber — lihat <a href="#metodologi" style="color:#ffd34d">Metodologi</a>.</p>
+    </div>
+  </div>
+
+  <!-- ============ KPI ============ -->
+  <section class="block">
+    <div class="wrap">
+      <div class="kpis">
+        <div class="card kpi">
+          <div class="lbl">Penduduk</div>
+          <div class="val">283,5 <small>juta</small></div>
+          <div class="note"><b>▲ +0,8%</b> per tahun</div>
+          <div class="src">World Bank WDI, 2024</div>
+        </div>
+        <div class="card kpi c-red">
+          <div class="lbl">PDB nominal</div>
+          <div class="val">US$1,40 <small>triliun</small></div>
+          <div class="note">Peringkat <b>#16 dunia</b></div>
+          <div class="src">World Bank WDI, 2024</div>
+        </div>
+        <div class="card kpi c-green">
+          <div class="lbl">PDB per kapita</div>
+          <div class="val">US$4.942</div>
+          <div class="note"><b>▲</b> dari US$4.920 (2023)</div>
+          <div class="src">World Bank WDI, 2024</div>
+        </div>
+        <div class="card kpi c-teal">
+          <div class="lbl">Pertumbuhan ekonomi</div>
+          <div class="val">5,03<small>%</small></div>
+          <div class="note">2025: <b>5,11%</b> (BPS)</div>
+          <div class="src">BPS, 2024 (c-to-c)</div>
+        </div>
+        <div class="card kpi c-amber">
+          <div class="lbl">Inflasi (y-on-y)</div>
+          <div class="val">1,57<small>%</small></div>
+          <div class="note">Terendah dalam <b>sejarah</b> pencatatan</div>
+          <div class="src">BPS, 2024</div>
+        </div>
+        <div class="card kpi">
+          <div class="lbl">Penduduk miskin</div>
+          <div class="val">8,57<small>%</small></div>
+          <div class="note"><b>▼</b> 24,06 juta jiwa · Sep 2024</div>
+          <div class="src">BPS (Susenas), Sep 2024</div>
+        </div>
+        <div class="card kpi c-red">
+          <div class="lbl">Pengangguran terbuka</div>
+          <div class="val">4,91<small>%</small></div>
+          <div class="note"><b>▼</b> dari 5,32% (Agu 2023)</div>
+          <div class="src">BPS (Sakernas), Agu 2024</div>
+        </div>
+        <div class="card kpi c-green">
+          <div class="lbl">Indeks Pembangunan Manusia</div>
+          <div class="val">75,02</div>
+          <div class="note">Kategori <b>tinggi</b> · tertinggi sejauh ini</div>
+          <div class="src">BPS, 2024</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EKONOMI ============ -->
+  <section class="block" id="ekonomi">
+    <div class="wrap">
+      <h2>Ekonomi: tumbuh stabil di sekitar 5%</h2>
+      <p class="sub">Setelah kontraksi pandemi 2020, ekonomi Indonesia tumbuh <b>di atas 5% selama empat tahun beruntun</b> (2022–2025). Gunakan tombol di bawah untuk beralih antara pertumbuhan PDB dan inflasi.</p>
+      <div class="cols">
+        <div class="card">
+          <div class="btnrow" role="group" aria-label="Pilih indikator grafik">
+            <button class="btn on" id="btn-growth" type="button">Pertumbuhan PDB</button>
+            <button class="btn" id="btn-inflation" type="button">Inflasi</button>
+          </div>
+          <svg class="chart" viewBox="0 0 720 320" role="img" aria-label="Grafik batang pertumbuhan PDB Indonesia 2020 sampai 2025">
+            <line x1="60" y1="200" x2="700" y2="200" stroke="#17233b" stroke-width="1.5"/>
+            <line x1="60" y1="140" x2="700" y2="140" stroke="#dbe2ec" stroke-width="1"/>
+            <line x1="60" y1="80" x2="700" y2="80" stroke="#dbe2ec" stroke-width="1"/>
+            <line x1="60" y1="20" x2="700" y2="20" stroke="#dbe2ec" stroke-width="1"/>
+            <text class="ax" x="52" y="204" text-anchor="end">0%</text>
+            <text class="ax" x="52" y="144" text-anchor="end">2%</text>
+            <text class="ax" x="52" y="84" text-anchor="end">4%</text>
+            <text class="ax" x="52" y="24" text-anchor="end">6%</text>
+            <g id="bars">
+              <rect x="81" y="200" width="64" height="62" fill="#c8102e" rx="3"/>
+              <rect x="188" y="89" width="64" height="111" fill="#163a7d" rx="3"/>
+              <rect x="295" y="41" width="64" height="159" fill="#163a7d" rx="3"/>
+              <rect x="401" y="49" width="64" height="151" fill="#163a7d" rx="3"/>
+              <rect x="508" y="49" width="64" height="151" fill="#163a7d" rx="3"/>
+              <rect x="615" y="47" width="64" height="153" fill="#0e7a4d" rx="3"/>
+            </g>
+            <g id="barlabels" font-size="13">
+              <text class="vlab" x="113" y="280" text-anchor="middle">−2,07%</text>
+              <text class="vlab" x="220" y="81" text-anchor="middle">3,69%</text>
+              <text class="vlab" x="327" y="33" text-anchor="middle">5,31%</text>
+              <text class="vlab" x="433" y="41" text-anchor="middle">5,05%</text>
+              <text class="vlab" x="540" y="41" text-anchor="middle">5,03%</text>
+              <text class="vlab" x="647" y="39" text-anchor="middle">5,11%</text>
+            </g>
+            <g font-size="13" fill="#5b6b84" font-weight="600">
+              <text x="113" y="302" text-anchor="middle">2020</text>
+              <text x="220" y="302" text-anchor="middle">2021</text>
+              <text x="327" y="302" text-anchor="middle">2022</text>
+              <text x="433" y="302" text-anchor="middle">2023</text>
+              <text x="540" y="302" text-anchor="middle">2024</text>
+              <text x="647" y="302" text-anchor="middle">2025</text>
+            </g>
+          </svg>
+          <p class="chartnote" id="chartnote">Pertumbuhan PDB riil (%, y-on-y). 2020 merah: kontraksi pandemi. Sumber: BPS, Berita Resmi Statistik Pertumbuhan Ekonomi 2020–2025.</p>
+        </div>
+        <div class="card panel">
+          <h3>PDB 2025 dalam rupiah</h3>
+          <div class="fact"><span class="k">PDB harga berlaku</span><span class="v">Rp 23.821,1 T<small>2025 · BPS</small></span></div>
+          <div class="fact"><span class="k">PDB per kapita</span><span class="v">US$5.083<small>2025 · BPS</small></span></div>
+          <div class="fact"><span class="k">Tumbuh Q4-2025 (y-on-y)</span><span class="v">5,39%<small>BPS</small></span></div>
+          <div class="fact"><span class="k">Penopang utama</span><span class="v">Konsumsi rumah tangga<small>±54% PDB</small></span></div>
+          <div class="fact"><span class="k">Ekspor andalan</span><span class="v">Batu bara, sawit, nikel<small>2024</small></span></div>
+          <div class="fact"><span class="k">Suku bunga acuan BI</span><span class="v">6,00%<small>akhir 2024</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PENDUDUK ============ -->
+  <section class="block" id="penduduk">
+    <div class="wrap">
+      <h2>Penduduk: lebih dari separuh tinggal di Jawa</h2>
+      <p class="sub">Sensus Penduduk 2020 mencatat <b>270,2 juta jiwa</b>; pada 2024 jumlahnya sekitar <b>283,5 juta</b>. Pulau Jawa — hanya ±7% luas daratan — dihuni <b>56,1%</b> penduduk.</p>
+      <div class="card">
+        <svg class="chart" viewBox="0 0 720 340" role="img" aria-label="Grafik batang penduduk Indonesia per pulau menurut Sensus 2020">
+          <g font-size="14" font-weight="700" fill="#17233b">
+            <text x="8" y="44">Jawa</text>
+            <text x="8" y="96">Sumatra</text>
+            <text x="8" y="148">Sulawesi</text>
+            <text x="8" y="200">Kalimantan</text>
+            <text x="8" y="252">Bali–Nusa Tenggara</text>
+            <text x="8" y="304">Maluku–Papua</text>
+          </g>
+          <g>
+            <rect x="170" y="24" width="505" height="30" fill="#c8102e" rx="4"/>
+            <rect x="170" y="76" width="195" height="30" fill="#163a7d" rx="4"/>
+            <rect x="170" y="128" width="67" height="30" fill="#163a7d" rx="4"/>
+            <rect x="170" y="180" width="56" height="30" fill="#163a7d" rx="4"/>
+            <rect x="170" y="232" width="50" height="30" fill="#163a7d" rx="4"/>
+            <rect x="170" y="284" width="29" height="30" fill="#163a7d" rx="4"/>
+          </g>
+          <g font-size="13.5" font-weight="700" fill="#17233b">
+            <text x="683" y="44">151,6 jt · 56,1%</text>
+            <text x="373" y="96">58,6 jt · 21,7%</text>
+            <text x="245" y="148">19,9 jt · 7,4%</text>
+            <text x="234" y="200">16,6 jt · 6,2%</text>
+            <text x="228" y="252">15,0 jt · 5,5%</text>
+            <text x="207" y="304">8,6 jt · 3,2%</text>
+          </g>
+        </svg>
+        <p class="chartnote">Penduduk per pulau, Sensus Penduduk 2020 (BPS). Total 270,2 juta jiwa.</p>
+      </div>
+      <div class="minis">
+        <div class="card mini"><div class="v">141</div><div class="l">jiwa per km² — kepadatan penduduk, Sensus 2020 (BPS)</div></div>
+        <div class="card mini"><div class="v">1,25%</div><div class="l">laju tumbuh penduduk per tahun 2010–2020 (BPS)</div></div>
+        <div class="card mini"><div class="v">58,8%</div><div class="l">penduduk tinggal di perkotaan, 2024 (World Bank)</div></div>
+        <div class="card mini"><div class="v">2,1</div><div class="l">angka fertilitas total (anak per perempuan), 2023 (World Bank)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WILAYAH ============ -->
+  <section class="block" id="wilayah">
+    <div class="wrap">
+      <h2>Wilayah: enam gugus pulau, dua pusat gravitasi</h2>
+      <p class="sub">Jawa dan Sumatra menyumbang <b>±80% perekonomian nasional</b> (PDRB, Q4 2020, BPS). Kartu di bawah merangkum penduduk dan peran ekonomi tiap gugus pulau.</p>
+      <div class="islands">
+        <div class="card isl">
+          <h3>Jawa</h3>
+          <div class="big">151,6 <small>juta jiwa · 56,1%</small></div>
+          <div class="bar"><i style="width:56%"></i></div>
+          <p><b>58,75% PDRB nasional.</b> Provinsi terbesar: Jawa Barat, Jawa Timur, Jawa Tengah, DKI Jakarta, Banten, DI Yogyakarta.</p>
+        </div>
+        <div class="card isl">
+          <h3>Sumatra</h3>
+          <div class="big">58,6 <small>juta jiwa · 21,7%</small></div>
+          <div class="bar"><i style="width:22%"></i></div>
+          <p><b>21,36% PDRB nasional.</b> Provinsi terbesar: Sumatra Utara, Sumatra Selatan, Riau, Lampung, Sumatra Barat, Aceh.</p>
+        </div>
+        <div class="card isl">
+          <h3>Sulawesi</h3>
+          <div class="big">19,9 <small>juta jiwa · 7,4%</small></div>
+          <div class="bar"><i style="width:7%"></i></div>
+          <p>Pusat nikel dan pertanian timur. Provinsi terbesar: Sulawesi Selatan, Sulawesi Tengah, Sulawesi Utara.</p>
+        </div>
+        <div class="card isl">
+          <h3>Kalimantan</h3>
+          <div class="big">16,6 <small>juta jiwa · 6,2%</small></div>
+          <div class="bar"><i style="width:6%"></i></div>
+          <p>Penghasil batu bara dan sawit; lokasi Ibu Kota Nusantara (Kalimantan Timur).</p>
+        </div>
+        <div class="card isl">
+          <h3>Bali–Nusa Tenggara</h3>
+          <div class="big">15,0 <small>juta jiwa · 5,5%</small></div>
+          <div class="bar"><i style="width:6%"></i></div>
+          <p>Mesin pariwisata nasional (Bali) dan pertanian lahan kering (NTT, NTB).</p>
+        </div>
+        <div class="card isl">
+          <h3>Maluku–Papua</h3>
+          <div class="big">8,6 <small>juta jiwa · 3,2%</small></div>
+          <div class="bar"><i style="width:3%"></i></div>
+          <p>Wilayah terluas, terjarang penduduk; kaya tambang (tembaga, emas) dan hutan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOSIAL ============ -->
+  <section class="block" id="sosial">
+    <div class="wrap">
+      <h2>Sosial: kemiskinan turun, lapangan kerja membaik</h2>
+      <p class="sub">Tingkat kemiskinan <b>September 2024 (8,57%) adalah yang terendah sejak BPS mencatat data kemiskinan pada 1960</b>, dan terus turun ke 8,25% pada September 2025.</p>
+      <div class="cols">
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:18px">Tingkat kemiskinan (%)</h3>
+          <svg class="chart" viewBox="0 0 720 300" role="img" aria-label="Grafik batang tingkat kemiskinan Indonesia Maret 2024 sampai September 2025">
+            <line x1="60" y1="260" x2="700" y2="260" stroke="#17233b" stroke-width="1.5"/>
+            <line x1="60" y1="164" x2="700" y2="164" stroke="#dbe2ec" stroke-width="1"/>
+            <line x1="60" y1="68" x2="700" y2="68" stroke="#dbe2ec" stroke-width="1"/>
+            <text class="ax" x="52" y="264" text-anchor="end">0%</text>
+            <text class="ax" x="52" y="168" text-anchor="end">4%</text>
+            <text class="ax" x="52" y="72" text-anchor="end">8%</text>
+            <g>
+              <rect x="86" y="43" width="84" height="217" fill="#163a7d" rx="4"/>
+              <rect x="246" y="54" width="84" height="206" fill="#163a7d" rx="4"/>
+              <rect x="406" y="57" width="84" height="203" fill="#163a7d" rx="4"/>
+              <rect x="566" y="62" width="84" height="198" fill="#0e7a4d" rx="4"/>
+            </g>
+            <g font-size="13.5" font-weight="800" fill="#17233b">
+              <text x="128" y="35" text-anchor="middle">9,03%</text>
+              <text x="288" y="46" text-anchor="middle">8,57%</text>
+              <text x="448" y="49" text-anchor="middle">8,47%</text>
+              <text x="608" y="54" text-anchor="middle">8,25%</text>
+            </g>
+            <g font-size="13" fill="#5b6b84" font-weight="600">
+              <text x="128" y="284" text-anchor="middle">Mar 2024</text>
+              <text x="288" y="284" text-anchor="middle">Sep 2024</text>
+              <text x="448" y="284" text-anchor="middle">Mar 2025</text>
+              <text x="608" y="284" text-anchor="middle">Sep 2025</text>
+            </g>
+          </svg>
+          <p class="chartnote">Persentase penduduk miskin. Garis kemiskinan Sep 2025: Rp 641.443 per kapita per bulan. Sumber: BPS, Profil Kemiskinan (Susenas).</p>
+        </div>
+        <div class="card panel">
+          <h3>Ketenagakerjaan — Agustus 2024</h3>
+          <div class="fact"><span class="k">Angkatan kerja</span><span class="v">152,11 juta<small>BPS (Sakernas)</small></span></div>
+          <div class="fact"><span class="k">Bekerja</span><span class="v">144,64 juta<small>95,09%</small></span></div>
+          <div class="fact"><span class="k">Menganggur</span><span class="v">7,47 juta<small>4,91%</small></span></div>
+          <div class="fact"><span class="k">Pengangguran tertinggi</span><span class="v">Jawa Barat 6,75%<small>provinsi</small></span></div>
+          <div class="fact"><span class="k">Pengangguran terendah</span><span class="v">Papua Pegunungan 1,32%<small>provinsi</small></span></div>
+          <div class="fact"><span class="k">Kemiskinan kota / desa</span><span class="v">6,66% / 11,34%<small>Sep 2024 · BPS</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TABEL ============ -->
+  <section class="block" id="tabel">
+    <div class="wrap">
+      <h2>Tabel data</h2>
+      <p class="sub">Cari dan urutkan sendiri: tabel provinsi bisa dicari berdasarkan nama dan diurutkan berdasarkan penduduk atau abjad.</p>
+      <div class="card" style="margin-bottom:16px">
+        <h3 style="margin:0 0 12px;font-size:18px">10 provinsi terpadat — Sensus Penduduk 2020 (BPS)</h3>
+        <div class="tools">
+          <input type="search" id="q" placeholder="Cari provinsi atau pulau… (mis. Jawa, Sumatra)" aria-label="Cari provinsi">
+          <button class="btn on" id="sort-pop" type="button">Urut: penduduk ↓</button>
+          <button class="btn" id="sort-name" type="button">Urut: nama A–Z</button>
+        </div>
+        <div style="overflow-x:auto">
+        <table id="prov">
+          <thead><tr><th>#</th><th>Provinsi</th><th>Pulau</th><th class="num">Penduduk (juta)</th><th class="num">Pangsa nasional</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Jawa Barat</td><td>Jawa</td><td class="num">48,27</td><td class="num">17,9%</td></tr>
+            <tr><td>2</td><td>Jawa Timur</td><td>Jawa</td><td class="num">40,67</td><td class="num">15,1%</td></tr>
+            <tr><td>3</td><td>Jawa Tengah</td><td>Jawa</td><td class="num">36,52</td><td class="num">13,5%</td></tr>
+            <tr><td>4</td><td>Sumatera Utara</td><td>Sumatra</td><td class="num">14,80</td><td class="num">5,5%</td></tr>
+            <tr><td>5</td><td>Banten</td><td>Jawa</td><td class="num">11,90</td><td class="num">4,4%</td></tr>
+            <tr><td>6</td><td>DKI Jakarta</td><td>Jawa</td><td class="num">10,56</td><td class="num">3,9%</td></tr>
+            <tr><td>7</td><td>Sulawesi Selatan</td><td>Sulawesi</td><td class="num">9,07</td><td class="num">3,4%</td></tr>
+            <tr><td>8</td><td>Lampung</td><td>Sumatra</td><td class="num">9,01</td><td class="num">3,3%</td></tr>
+            <tr><td>9</td><td>Sumatera Selatan</td><td>Sumatra</td><td class="num">8,47</td><td class="num">3,1%</td></tr>
+            <tr><td>10</td><td>Riau</td><td>Sumatra</td><td class="num">6,39</td><td class="num">2,4%</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="chartnote" id="provcount">Menampilkan 10 dari 10 provinsi. Sumber: BPS, Sensus Penduduk 2020.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:18px">Indikator utama — nilai, periode, dan sumber</h3>
+        <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Indikator</th><th class="num">Nilai</th><th>Periode</th><th>Sumber</th></tr></thead>
+          <tbody>
+            <tr><td>Jumlah penduduk</td><td class="num">283,5 juta</td><td>2024</td><td>World Bank WDI</td></tr>
+            <tr><td>PDB nominal</td><td class="num">US$1,40 triliun</td><td>2024</td><td>World Bank WDI</td></tr>
+            <tr><td>PDB per kapita</td><td class="num">US$4.942</td><td>2024</td><td>World Bank WDI</td></tr>
+            <tr><td>Pertumbuhan PDB</td><td class="num">5,03%</td><td>2024</td><td>BPS</td></tr>
+            <tr><td>Pertumbuhan PDB</td><td class="num">5,11%</td><td>2025</td><td>BPS</td></tr>
+            <tr><td>Inflasi (y-on-y)</td><td class="num">1,57%</td><td>2024</td><td>BPS</td></tr>
+            <tr><td>Inflasi (y-on-y)</td><td class="num">2,92%</td><td>2025</td><td>BPS</td></tr>
+            <tr><td>Tingkat kemiskinan</td><td class="num">8,57%</td><td>Sep 2024</td><td>BPS (Susenas)</td></tr>
+            <tr><td>Tingkat kemiskinan</td><td class="num">8,25%</td><td>Sep 2025</td><td>BPS (Susenas)</td></tr>
+            <tr><td>Pengangguran terbuka</td><td class="num">4,91%</td><td>Agu 2024</td><td>BPS (Sakernas)</td></tr>
+            <tr><td>Indeks Pembangunan Manusia</td><td class="num">75,02</td><td>2024</td><td>BPS</td></tr>
+            <tr><td>Angkatan kerja</td><td class="num">152,11 juta</td><td>Agu 2024</td><td>BPS (Sakernas)</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="metodologi">
+  <div class="wrap">
+    <h2>Sumber &amp; metodologi</h2>
+    <div class="grid">
+      <div>
+        <p><b>Dari mana angka-angka ini?</b> Semua angka di halaman ini berasal dari publikasi resmi — tidak ada angka yang dikarang:</p>
+        <ul>
+          <li><b>BPS — Statistics Indonesia (bps.go.id):</b> pertumbuhan ekonomi, inflasi, kemiskinan (Susenas), ketenagakerjaan (Sakernas), IPM, Sensus Penduduk 2020, PDRB wilayah.</li>
+          <li><b>World Bank — World Development Indicators:</b> jumlah penduduk, PDB nominal, PDB per kapita, penduduk perkotaan, fertilitas.</li>
+        </ul>
+      </div>
+      <div>
+        <p><b>Bagaimana membacanya?</b></p>
+        <ul>
+          <li>Angka dibulatkan ke satu atau dua desimal; persen memakai koma desimal Indonesia.</li>
+          <li>“y-on-y” = dibanding periode yang sama tahun sebelumnya; “c-to-c” = kumulatif setahun penuh.</li>
+          <li>Data pulau memakai Sensus 2020 (data sensus terbaru yang dipublikasikan BPS); data nasional memakai rilis terbaru 2024–2025.</li>
+          <li>Halaman ini statis dan tidak mengambil data dari jaringan saat dibuka.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Statistik Indonesia — dasbor tidak resmi untuk keperluan edukasi. Bukan situs BPS. Angka resmi dan revisi terbaru selalu merujuk ke bps.go.id. Dibuat 26 November 2026 untuk kompetisi Best National Statistics Site di make.fun.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ---- Grafik: beralih antara pertumbuhan PDB dan inflasi ---- */
+  var XS=[81,188,295,401,508,615], BW=64, ZERO=200, PX=30;
+  var SETS={
+    growth:{title:"Pertumbuhan PDB riil (%, y-on-y). 2020 merah: kontraksi pandemi. Sumber: BPS, Berita Resmi Statistik Pertumbuhan Ekonomi 2020–2025.",
+      vals:[-2.07,3.69,5.31,5.05,5.03,5.11], colors:["#c8102e","#163a7d","#163a7d","#163a7d","#163a7d","#0e7a4d"]},
+    inflation:{title:"Inflasi (IHK, %, y-on-y). 2022 melonjak karena penyesuaian harga BBM bersubsidi; 2024 terendah dalam sejarah pencatatan. Sumber: BPS.",
+      vals:[1.68,1.87,5.51,2.61,1.57,2.92], colors:["#163a7d","#163a7d","#c8102e","#163a7d","#0e7a4d","#163a7d"]}
+  };
+  function fmt(v){return (v<0?"−":"")+Math.abs(v).toFixed(2).replace(".",",")+"%";}
+  function draw(key){
+    var s=SETS[key], bars=document.getElementById("bars"), labs=document.getElementById("barlabels");
+    var bh="", lh="";
+    s.vals.forEach(function(v,i){
+      var h=Math.round(Math.abs(v)*PX), y=v>=0?ZERO-h:ZERO;
+      bh+='<rect x="'+XS[i]+'" y="'+y+'" width="'+BW+'" height="'+h+'" fill="'+s.colors[i]+'" rx="3"/>';
+      var ly=v>=0?y-8:ZERO+h+18;
+      lh+='<text class="vlab" x="'+(XS[i]+BW/2)+'" y="'+ly+'" text-anchor="middle">'+fmt(v)+"</text>";
+    });
+    bars.innerHTML=bh; labs.innerHTML=lh;
+    document.getElementById("chartnote").textContent=s.title;
+    document.getElementById("btn-growth").classList.toggle("on",key==="growth");
+    document.getElementById("btn-inflation").classList.toggle("on",key==="inflation");
+  }
+  document.getElementById("btn-growth").addEventListener("click",function(){draw("growth");});
+  document.getElementById("btn-inflation").addEventListener("click",function(){draw("inflation");});
+
+  /* ---- Tabel provinsi: cari + urutkan ---- */
+  var tbody=document.querySelector("#prov tbody");
+  var rows=Array.prototype.slice.call(tbody.rows);
+  var data=rows.map(function(r){
+    return {el:r, name:r.cells[1].textContent, pop:parseFloat(r.cells[3].textContent.replace(",","."))};
+  });
+  var mode="pop";
+  function render(){
+    var q=document.getElementById("q").value.trim().toLowerCase();
+    var list=data.filter(function(d){return !q || (d.name+" "+d.el.cells[2].textContent).toLowerCase().indexOf(q)>-1;});
+    list.sort(function(a,b){return mode==="pop"?b.pop-a.pop:a.name.localeCompare(b.name,"id");});
+    list.forEach(function(d,i){d.el.cells[0].textContent=i+1; tbody.appendChild(d.el);});
+    data.forEach(function(d){d.el.style.display=list.indexOf(d)>-1?"":"none";});
+    document.getElementById("provcount").textContent="Menampilkan "+list.length+" dari 10 provinsi. Sumber: BPS, Sensus Penduduk 2020.";
+  }
+  document.getElementById("q").addEventListener("input",render);
+  document.getElementById("sort-pop").addEventListener("click",function(){
+    mode="pop";
+    document.getElementById("sort-pop").classList.add("on");
+    document.getElementById("sort-name").classList.remove("on");
+    render();
+  });
+  document.getElementById("sort-name").addEventListener("click",function(){
+    mode="name";
+    document.getElementById("sort-name").classList.add("on");
+    document.getElementById("sort-pop").classList.remove("on");
+    render();
+  });
+})();
+</script>
+</body>
+</html>
